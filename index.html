@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS Texture — Premium Nova, Roc Wall Texture & Travotine  Experts</title>
+<style>
+:root{
+  --gold:#c9a24b;
+  --gold-2:#e8c46a;
+  --dark:#12100d;
+  --dark-2:#1c1915;
+  --dark-3:#252118;
+  --cream:#f5efe4;
+  --muted:#a89e8d;
+  --marble:#2b2b2b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--dark);
+  color:var(--cream);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:var(--gold);color:#000}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),#7a5e22);border-radius:10px}
+
+/* ---------- Preloader ---------- */
+#preloader{
+  position:fixed;inset:0;z-index:10000;background:var(--dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  transition:opacity .8s ease,visibility .8s;
+}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+#preloader img{width:120px;border-radius:20px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.loader-bar{width:220px;height:3px;background:#333;border-radius:3px;overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));animation:load 1.6s ease forwards}
+@keyframes load{to{width:100%}}
+#preloader p{letter-spacing:6px;font-size:12px;color:var(--muted);text-transform:uppercase}
+
+/* ---------- Custom Cursor ---------- */
+.cursor-dot{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,162,75,.6);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+.cursor-ring.hovering{width:60px;height:60px;border-color:var(--gold-2)}
+@media (hover:none){.cursor-dot,.cursor-ring{display:none}}
+
+/* ---------- Floating Social Buttons ---------- */
+.float-stack{
+  position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:900;
+  display:flex;flex-direction:column;gap:12px;
+}
+.float-btn{
+  width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;position:relative;
+  background:rgba(28,25,21,.85);border:1px solid rgba(201,162,75,.35);
+  backdrop-filter:blur(8px);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  box-shadow:0 4px 18px rgba(0,0,0,.45);
+}
+.float-btn svg{width:22px;height:22px;fill:var(--cream)}
+.float-btn:hover{transform:scale(1.18) translateX(-4px);box-shadow:0 8px 26px rgba(201,162,75,.35)}
+.float-btn.wa:hover{border-color:#25D366}.float-btn.wa:hover svg{fill:#25D366}
+.float-btn.ig:hover{border-color:#E1306C}.float-btn.ig:hover svg{fill:#E1306C}
+.float-btn.fb:hover{border-color:#1877F2}.float-btn.fb:hover svg{fill:#1877F2}
+.float-btn.tt:hover{border-color:#69C9D0}.float-btn.tt:hover svg{fill:#69C9D0}
+.float-btn.tel:hover{border-color:var(--gold-2)}.float-btn.tel:hover svg{fill:var(--gold-2)}
+.float-btn::after{
+  content:attr(data-label);
+  position:absolute;right:64px;top:50%;transform:translateY(-50%) translateX(8px);
+  background:var(--gold);color:#000;font-size:11px;font-weight:700;letter-spacing:.5px;
+  padding:6px 12px;border-radius:20px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+}
+.float-btn:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+@media(max-width:640px){
+  .float-stack{top:auto;bottom:16px;right:12px;transform:none;flex-direction:row;gap:8px}
+  .float-btn{width:44px;height:44px}
+  .float-btn::after{display:none}
+}
+
+/* ---------- Navbar ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:18px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,box-shadow .4s,padding .4s;
+}
+header.scrolled{background:rgba(18,16,13,.92);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(0,0,0,.5);padding:10px 5%}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+.logo-text{font-weight:800;font-size:20px;letter-spacing:2px;color:var(--cream)}
+.logo-text b{color:var(--gold)}
+nav ul{display:flex;gap:34px;list-style:none;align-items:center}
+nav a{color:var(--cream);text-decoration:none;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;position:relative;padding:4px 0;transition:color .3s}
+nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--gold);transition:width .35s cubic-bezier(.65,0,.35,1)}
+nav a:hover{color:var(--gold)}
+nav a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#000!important;font-weight:700;padding:10px 22px;border-radius:30px;transition:transform .3s,box-shadow .3s!important}
+.nav-cta:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(201,162,75,.4)}
+.nav-cta::after{display:none}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100}
+.hamburger span{width:26px;height:2px;background:var(--cream);transition:.35s}
+@media(max-width:860px){
+  .hamburger{display:flex}
+  nav{position:fixed;inset:0;background:rgba(18,16,13,.97);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;clip-path:circle(0% at calc(100% - 40px) 40px);transition:clip-path .6s cubic-bezier(.65,0,.35,1)}
+  nav.open{clip-path:circle(150% at calc(100% - 40px) 40px)}
+  nav ul{flex-direction:column;gap:28px;text-align:center}
+  nav a{font-size:20px}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.9)}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(201,162,75,.14),transparent 55%),linear-gradient(to top,var(--dark) 2%,transparent 40%)}
+.hero-inner{position:relative;z-index:2;padding:120px 5% 80px;max-width:1200px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,162,75,.4);padding:8px 18px;border-radius:30px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-2);margin-bottom:28px;background:rgba(0,0,0,.3);backdrop-filter:blur(6px)}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-size:clamp(42px,7.5vw,96px);line-height:1.05;font-weight:800;letter-spacing:-1px;margin-bottom:26px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--gold) 20%,var(--gold-2) 50%,#fff2c9 70%,var(--gold) 90%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero p{max-width:560px;color:var(--muted);font-size:18px;margin-bottom:40px}
+.hero-btns{display:flex;gap:18px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:40px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.5px;transition:transform .3s,box-shadow .3s;overflow:hidden}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#000}
+.btn-gold:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(201,162,75,.45)}
+.btn-ghost{border:1px solid rgba(245,239,228,.35);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-4px)}
+.hero-stats{display:flex;gap:50px;margin-top:64px;flex-wrap:wrap}
+.stat b{font-size:38px;color:var(--gold-2);font-weight:800}
+.stat span{display:block;font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* 3D Paint Splash */
+.paint-scene{position:absolute;right:-60px;top:50%;transform:translateY(-50%);z-index:1;width:480px;height:480px;perspective:1000px}
+.paint-cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin3d 18s linear infinite}
+@keyframes spin3d{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}
+.blob.b1{width:150px;height:150px;background:radial-gradient(circle at 35% 35%,#ffe9a8,var(--gold) 60%,#6b5218);top:120px;left:160px;animation:float1 6s ease-in-out infinite}
+.blob.b2{width:80px;height:80px;background:radial-gradient(circle at 35% 35%,#d0c4ad,#8f8570 70%);top:60px;left:280px;animation:float2 7s ease-in-out infinite}
+.blob.b3{width:60px;height:60px;background:radial-gradient(circle at 35% 35%,#fff,#cbbf9f 65%);top:300px;left:120px;animation:float1 8s ease-in-out infinite}
+.blob.b4{width:100px;height:100px;background:radial-gradient(circle at 35% 35%,var(--gold-2),#8a6a20 70%);top:280px;left:320px;animation:float2 5.5s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translateY(0) translateZ(60px)}50%{transform:translateY(-30px) translateZ(120px)}}
+@keyframes float2{0%,100%{transform:translateY(0) translateZ(90px)}50%{transform:translateY(25px) translateZ(20px)}}
+.ring{position:absolute;inset:0;border:1px dashed rgba(201,162,75,.35);border-radius:50%;animation:ringspin 22s linear infinite}
+.ring.r2{inset:60px;animation-duration:16s;animation-direction:reverse}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint span{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:1000px){.paint-scene{display:none}}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--gold);padding:16px 0;overflow:hidden;transform:rotate(-1.2deg) scale(1.02);margin:20px 0}
+.marquee-track{display:flex;gap:50px;white-space:nowrap;animation:marq 22s linear infinite;width:max-content}
+.marquee-track span{font-weight:800;color:#000;font-size:17px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:50px}
+.marquee-track i{font-style:normal;color:rgba(0,0,0,.45)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- Sections shared ---------- */
+section{padding:110px 5%}
+.sec-head{max-width:820px;margin:0 auto 64px;text-align:center}
+.sec-kicker{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:14px;display:block}
+.sec-title{font-size:clamp(30px,4.5vw,52px);font-weight:800;line-height:1.15}
+.sec-title em{font-style:normal;color:var(--gold-2)}
+.sec-sub{color:var(--muted);margin-top:18px;font-size:17px}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.24s}.reveal-d3{transition-delay:.36s}
+
+/* ---------- About ---------- */
+.about-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;max-width:1200px;margin:0 auto;align-items:center}
+.about-media{position:relative}
+.about-media img{width:100%;border-radius:24px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.about-media::before{content:'';position:absolute;inset:-18px 18px 18px -18px;border:2px solid rgba(201,162,75,.35);border-radius:24px;z-index:-1}
+.exp-badge{position:absolute;bottom:-26px;right:-14px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#000;border-radius:20px;padding:22px 28px;text-align:center;box-shadow:0 18px 40px rgba(201,162,75,.35);animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.exp-badge b{font-size:34px;font-weight:800;display:block}
+.exp-badge span{font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.about-txt h3{font-size:clamp(26px,3vw,38px);font-weight:800;margin-bottom:20px;line-height:1.25}
+.about-txt h3 em{color:var(--gold-2);font-style:normal}
+.about-txt p{color:var(--muted);margin-bottom:18px}
+.check-list{list-style:none;margin:26px 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check-list li::before{content:'✦';color:var(--gold);flex-shrink:0}
+@media(max-width:900px){.about-wrap{grid-template-columns:1fr;gap:80px}.check-list{grid-template-columns:1fr}}
+
+/* ---------- Services ---------- */
+.services{background:var(--dark-2);position:relative;overflow:hidden}
+.services::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.12),transparent 65%)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1200px;margin:0 auto;position:relative}
+.svc-card{
+  background:linear-gradient(160deg,var(--dark-3),#171410);
+  border:1px solid rgba(201,162,75,.15);
+  border-radius:24px;padding:40px 32px;
+  position:relative;overflow:hidden;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .45s,box-shadow .45s;
+  transform-style:preserve-3d;
+}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.svc-card:hover{transform:translateY(-14px);border-color:rgba(201,162,75,.55);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-icon{width:74px;height:74px;border-radius:20px;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.3);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:26px;transition:transform .5s}
+.svc-card:hover .svc-icon{transform:rotate(-8deg) scale(1.12);background:linear-gradient(135deg,var(--gold),var(--gold-2))}
+.svc-card:hover .svc-icon span{filter:brightness(0)}
+.svc-card h4{font-size:23px;font-weight:800;margin-bottom:14px}
+.svc-card p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.svc-feats{list-style:none;margin-bottom:26px}
+.svc-feats li{font-size:14px;color:var(--cream);padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.08);display:flex;gap:8px}
+.svc-feats li::before{content:'—';color:var(--gold)}
+.svc-link{color:var(--gold-2);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}
+.svc-link:hover{gap:14px}
+.svc-link{transition:gap .3s}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr;max-width:520px}}
+
+/* ---------- Offer Banner ---------- */
+.offer{background:linear-gradient(120deg,#1a1508,#241c09 50%,#12100d);border-top:1px solid rgba(201,162,75,.3);border-bottom:1px solid rgba(201,162,75,.3);position:relative;overflow:hidden}
+.offer::before{content:'30% OFF';position:absolute;font-size:22vw;font-weight:900;color:rgba(201,162,75,.05);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.offer-inner{max-width:1100px;margin:0 auto;text-align:center;position:relative}
+.offer-badge{display:inline-block;background:#e02424;color:#fff;font-weight:800;font-size:13px;letter-spacing:2px;padding:8px 20px;border-radius:30px;margin-bottom:22px;animation:pulse 2s infinite}
+.offer h2{font-size:clamp(34px,5.5vw,68px);font-weight:900;line-height:1.1;margin-bottom:16px}
+.offer h2 span{color:var(--gold-2)}
+.offer p{color:var(--muted);max-width:560px;margin:0 auto 44px}
+.offer-count{display:flex;gap:16px;justify-content:center;margin-bottom:44px;flex-wrap:wrap}
+.count-box{background:rgba(0,0,0,.4);border:1px solid rgba(201,162,75,.3);border-radius:16px;padding:14px 22px;min-width:86px}
+.count-box b{font-size:32px;color:var(--gold-2);font-weight:800;display:block;font-variant-numeric:tabular-nums}
+.count-box span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.pkg{
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:34px 30px;
+  transition:transform .4s,border-color .4s,box-shadow .4s;position:relative;
+}
+.pkg:hover{transform:translateY(-10px);border-color:rgba(201,162,75,.5);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.pkg.pop{border-color:var(--gold);background:linear-gradient(170deg,rgba(201,162,75,.14),rgba(0,0,0,.4))}
+.pkg-tag{position:absolute;top:-13px;right:22px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#000;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 14px;border-radius:20px;text-transform:uppercase}
+.pkg h5{font-size:19px;font-weight:800;margin-bottom:6px}
+.pkg .price{font-size:36px;font-weight:900;color:var(--gold-2);margin:8px 0 2px}
+.pkg .price small{font-size:14px;color:var(--muted);font-weight:500}
+.pkg .old-price{font-size:15px;color:#888;text-decoration:line-through}
+.pkg ul{list-style:none;margin:20px 0 26px}
+.pkg ul li{font-size:14px;color:var(--muted);padding:7px 0;display:flex;gap:10px;align-items:center}
+.pkg ul li::before{content:'✔';color:var(--gold);font-weight:700}
+.pkg .btn{width:100%;justify-content:center;padding:14px}
+@media(max-width:900px){.pkg-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+
+/* ---------- Gallery ---------- */
+.gallery{background:var(--dark)}
+.filters{display:flex;gap:12px;justify-content:center;margin-bottom:44px;flex-wrap:wrap}
+.filter-btn{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--cream);padding:10px 24px;border-radius:30px;cursor:pointer;font-size:13px;letter-spacing:1px;text-transform:uppercase;transition:.3s;font-family:inherit}
+.filter-btn:hover,.filter-btn.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:0 auto}
+.gal-item{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:3/4;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s}
+.gal-item.wide{grid-column:span 2;aspect-ratio:16/9.6}
+.gal-item.hidden{opacity:0;transform:scale(.85);pointer-events:none;position:absolute;visibility:hidden}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1),filter .5s;display:block}
+.gal-item:hover img{transform:scale(1.09);filter:brightness(.65)}
+.gal-cap{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.85));transform:translateY(40%);opacity:0;transition:.45s}
+.gal-item:hover .gal-cap{transform:none;opacity:1}
+.gal-cap b{display:block;font-size:17px}
+.gal-cap span{font-size:12px;color:var(--gold-2);letter-spacing:1px;text-transform:uppercase}
+@media(max-width:800px){.gal-grid{grid-template-columns:1fr 1fr}.gal-item.wide{grid-column:span 2}}
+@media(max-width:520px){.gal-grid{grid-template-columns:1fr}.gal-item.wide{grid-column:span 1}}
+
+/* Lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(10,9,7,.95);backdrop-filter:blur(10px);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.4s}
+#lightbox.open{opacity:1;visibility:visible}
+#lightbox img{max-width:88vw;max-height:82vh;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.7);transform:scale(.92);transition:transform .4s}
+#lightbox.open img{transform:scale(1)}
+#lightbox .lb-close{position:absolute;top:26px;right:32px;font-size:34px;color:var(--cream);background:none;border:none;cursor:pointer;transition:color .3s}
+#lightbox .lb-close:hover{color:var(--gold)}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--cream);width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;transition:.3s}
+.lb-arrow:hover{background:var(--gold);color:#000}
+.lb-prev{left:26px}.lb-next{right:26px}
+@media(max-width:600px){.lb-prev{left:8px}.lb-next{right:8px}.lb-arrow{width:40px;height:40px;font-size:16px}}
+
+/* ---------- Projects / Locations ---------- */
+.projects{background:var(--dark-2)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1200px;margin:0 auto}
+.proj-card{border-radius:22px;overflow:hidden;position:relative;background:#000;border:1px solid rgba(255,255,255,.08)}
+.proj-card video{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .7s}
+.proj-card:hover video{transform:scale(1.04)}
+.proj-info{position:absolute;inset:auto 0 0 0;padding:26px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.proj-info b{font-size:19px;display:block;margin-bottom:4px}
+.proj-loc{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-size:13px;letter-spacing:.5px}
+.proj-info p{font-size:13px;color:var(--muted);margin-top:8px}
+.loc-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.35);border-radius:30px;padding:8px 18px;font-size:13px;color:var(--gold-2);margin-top:10px}
+@media(max-width:800px){.proj-grid{grid-template-columns:1fr}}
+.loc-strip{margin-top:56px;text-align:center}
+.loc-strip p{color:var(--muted);margin-bottom:14px}
+.loc-badge{display:inline-flex;align-items:center;gap:12px;background:var(--dark-3);border:1px solid rgba(201,162,75,.4);border-radius:60px;padding:16px 34px;font-size:17px;font-weight:700}
+.loc-badge svg{width:22px;height:22px;fill:var(--gold)}
+
+/* ---------- Process ---------- */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1200px;margin:0 auto;counter-reset:step}
+.step{background:var(--dark-3);border-radius:20px;padding:34px 26px;position:relative;border:1px solid rgba(255,255,255,.07);transition:transform .4s,border-color .4s}
+.step:hover{transform:translateY(-8px);border-color:rgba(201,162,75,.45)}
+.step::before{counter-increment:step;content:'0' counter(step);font-size:52px;font-weight:900;color:rgba(201,162,75,.18);position:absolute;top:14px;right:20px}
+.step b{display:block;font-size:17px;margin:16px 0 10px}
+.step p{font-size:14px;color:var(--muted)}
+.step .dot{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:flex;align-items:center;justify-content:center;font-size:20px;color:#000}
+@media(max-width:900px){.process-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.process-grid{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+.contact{background:radial-gradient(ellipse at 80% 0%,rgba(201,162,75,.09),transparent 55%),var(--dark)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1100px;margin:0 auto}
+.contact-info h3{font-size:clamp(26px,3vw,38px);font-weight:800;margin-bottom:18px;line-height:1.25}
+.contact-info>p{color:var(--muted);margin-bottom:34px}
+.c-line{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.c-line .ic{width:46px;height:46px;border-radius:14px;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-line .ic svg{width:20px;height:20px;fill:var(--gold-2)}
+.c-line small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.c-line a{color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;transition:color .3s}
+.c-line a:hover{color:var(--gold-2)}
+.socials{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.soc{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);border-radius:40px;padding:10px 20px;text-decoration:none;color:var(--cream);font-size:14px;font-weight:600;transition:.3s}
+.soc svg{width:18px;height:18px;fill:currentColor}
+.soc:hover{transform:translateY(-4px);border-color:transparent}
+.soc.ig:hover{background:#E1306C}.soc.fb:hover{background:#1877F2}.soc.tt:hover{background:#111;border-color:#69C9D0;color:#69C9D0}
+form{display:grid;gap:18px}
+.field{position:relative}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--dark-3);border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:18px 20px;color:var(--cream);font-size:15px;font-family:inherit;outline:none;transition:border-color .3s,box-shadow .3s;
+}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.15)}
+.field label{position:absolute;top:-9px;left:16px;background:var(--dark);padding:0 8px;font-size:12px;color:var(--gold-2);letter-spacing:1px;text-transform:uppercase}
+.field select option{background:var(--dark-2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-msg{border-radius:14px;padding:14px 18px;font-size:14px;display:none}
+.form-msg.ok{display:block;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);color:#7be3a4}
+.form-msg.err{display:block;background:rgba(224,36,36,.12);border:1px solid rgba(224,36,36,.4);color:#ff9d9d}
+@media(max-width:860px){.contact-wrap{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+footer{background:#0d0b09;border-top:1px solid rgba(201,162,75,.18);padding:56px 5% 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;max-width:1200px;margin:0 auto 44px}
+.foot-grid h6{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.foot-grid p,.foot-grid a{color:var(--muted);font-size:14px;text-decoration:none;display:block;padding:5px 0;transition:color .3s}
+.foot-grid a:hover{color:var(--gold-2)}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.foot-brand img{width:52px;border-radius:12px}
+.foot-brand b{font-size:20px;letter-spacing:2px}
+.foot-brand b span{color:var(--gold)}
+.copyright{text-align:center;color:#6b6353;font-size:13px;border-top:1px solid rgba(255,255,255,.06);padding-top:26px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+
+/* ---------- Back to top ---------- */
+#toTop{position:fixed;bottom:24px;left:24px;width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#000;font-size:20px;cursor:pointer;z-index:900;opacity:0;visibility:hidden;transform:translateY(20px);transition:.4s;box-shadow:0 8px 24px rgba(201,162,75,.4)}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{transform:translateY(-4px)}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- ======= PRELOADER ======= -->
+<div id="preloader">
+  <img src="Logo.jpg" alt="AS Texture logo">
+  <div class="loader-bar"><span></span></div>
+  <p>Texture is Art</p>
+</div>
+
+<!-- ======= CURSOR ======= -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ======= FLOATING SOCIAL BUTTONS ======= -->
+<div class="float-stack">
+  <!-- ★ REPLACE with owner's real WhatsApp number (country code, no + or spaces) -->
+  <a class="float-btn wa" data-label="WhatsApp" href="https://wa.me/923198179793?text=Hello%20AS%20Texture!%20I%20want%20a%20free%20quote." target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63M12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41A11.83 11.83 0 0 0 12.05 0"/></svg>
+  </a>
+  <!-- ★ REPLACE with owner's real phone number -->
+  <a class="float-btn tel" data-label="Call Now" href="tel:+923198179793" aria-label="Call">
+    <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+  </a>
+  <!-- ★ REPLACE with owner's Instagram handle -->
+  <a class="float-btn ig" data-label="Instagram" href="https://www.instagram.com/ali401623?fqnt=aHRjcW1jemptcG41" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.72 1.47 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z"/></svg>
+  </a>
+  <!-- ★ REPLACE with owner's Facebook page -->
+  <a class="float-btn fb" data-label="Facebook" href="https://www.facebook.com/share/1CNMNrjoSB/" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></svg>
+  </a>
+  <!-- ★ REPLACE with owner's TikTok handle -->
+  <a class="float-btn tt" data-label="TikTok" href="https://www.tiktok.com/@as.texture?_r=1&_t=ZS-9CSxJzGcta2" target="_blank" aria-label="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.9 2.9 0 1 1-2.01-2.77V9.39a6.34 6.34 0 1 0 5.46 6.28V8.75a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.18Z"/></svg>
+  </a>
+</div>
+
+<!-- ======= HEADER ======= -->
+<header id="header">
+  <a href="#home" class="logo">
+    <img src="Logo.jpg" alt="AS Texture">
+    <span class="logo-text">AS <b>TEXTURE</b></span>
+  </a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  <nav id="nav">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#offer" class="nav-cta">30% OFF Deal</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ======= HERO ======= -->
+<section class="hero" id="home" style="padding:0">
+  <video autoplay muted loop playsinline src="Main.mp4"></video>
+  <div class="hero-overlay"></div>
+
+  <div class="paint-scene" aria-hidden="true">
+    <div class="paint-cube">
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="blob b4"></div>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-tag reveal"><i></i> Premium Wall Finishing Studio</div>
+    <h1 class="reveal reveal-d1">Texture is <span class="grad">Art.</span><br>We Make Walls Speak.</h1>
+    <p class="reveal reveal-d2">AS Texture transforms ordinary surfaces into luxurious masterpieces — premium textures, designer Nova Texture and flawless paint finishes for homes, offices and commercial spaces.</p>
+    <div class="hero-btns reveal reveal-d3">
+      <a href="#offer" class="btn btn-gold">Get 30% Off Quote →</a>
+      <a href="#gallery" class="btn btn-ghost">View Our Work</a>
+    </div>
+    <div class="hero-stats reveal reveal-d3">
+      <div class="stat"><b data-count="450">0</b><span>Projects Done</span></div>
+      <div class="stat"><b data-count="9">0</b><span>Years Experience</span></div>
+      <div class="stat"><b data-count="98">0</b><span>% Happy Clients</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll<span></span></div>
+</section>
+
+<!-- ======= MARQUEE ======= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Premium Textures <i>✦</i> Nova  Designer <i>✦</i> Luxury Nova Design <i>✦</i> 30% Off This Season <i>✦</i> Free Site Visit <i>✦</i></span>
+    <span>Premium Textures <i>✦</i>  Nova  Designer <i>✦</i> Luxury Nova<i>✦</i> 30% Off This Season <i>✦</i> Free Site Visit <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ======= ABOUT ======= -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-media reveal">
+      <img src="Main gate.jpg" alt="AS Texture craftsmanship close-up">
+      <div class="exp-badge"><b>9+</b><span>Years of Art</span></div>
+    </div>
+    <div class="about-txt">
+      <span class="sec-kicker reveal">Who We Are</span>
+      <h3 class="reveal reveal-d1">We Don't Just Paint Walls — <em>We Create Textures That Tell Stories</em></h3>
+      <p class="reveal reveal-d2">AS Texture is a specialist wall-finishing studio. Every surface is treated like a canvas: layered textures, hand-applied finishes, and colour combinations chosen to match your light, furniture and lifestyle.</p>
+      <p class="reveal reveal-d2">From modern grey facades to warm sandstone textures and royal marble-look finishes — our team delivers luxury results at honest prices.</p>
+      <ul class="check-list reveal reveal-d3">
+        <li>Skilled texture artisans &amp; painters</li>
+        <li>Premium imported &amp; local materials</li>
+        <li>Clean, on-time project delivery</li>
+        <li>Free colour &amp; texture consultation</li>
+        <li>Residential &amp; commercial projects</li>
+        <li>2-Year workmanship warranty</li>
+      </ul>
+      <a href="#contact" class="btn btn-gold reveal reveal-d3">Book Free Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SERVICES ======= -->
+<section class="services" id="services">
+  <div class="sec-head">
+    <span class="sec-kicker reveal">What We Do</span>
+    <h2 class="sec-title reveal reveal-d1">Our <em>Signature Services</em></h2>
+    <p class="sec-sub reveal reveal-d2">Three crafts. One promise — surfaces finished like art.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card reveal" data-tilt>
+      <div class="svc-icon"><span>🎨</span></div>
+      <h4>Nova Textures</h4>
+      <p>Flawless interior &amp; exterior painting with premium paints, perfect lines and rich, even colour that lasts for years.</p>
+      <ul class="svc-feats">
+        <li>Interior &amp; exterior walls</li>
+        <li>Doors, grills &amp; metal work</li>
+        <li>Waterproof roof coatings</li>
+        <li>Wood &amp; furniture finishing</li>
+      </ul>
+      <a href="#contact" class="svc-link">Get Quote →</a>
+    </div>
+    <div class="svc-card reveal reveal-d1" data-tilt>
+      <div class="svc-icon"><span>🖼️</span></div>
+      <h4>Travotine Textoure</h4>
+      <p>Designer texture that add instant elegance — from minimal modern patterns to bold 3D and floral feature walls.</p>
+      <ul class="svc-feats">
+        <li>Imported designer collections</li>
+        <li>3D &amp; textured Works</li>
+        <li>Feature wall specialists</li>
+        <li>Bubble-free expert installation</li>
+      </ul>
+      <a href="#contact" class="svc-link">Get Quote →</a>
+    </div>
+    <div class="svc-card reveal reveal-d2" data-tilt>
+      <div class="svc-icon"><span>✨</span></div>
+      <h4>Texture Marble Works</h4>
+      <p>Our signature craft — hand-applied marble, sandstone, metallic and rustic textures that turn walls into luxury statements.</p>
+      <ul class="svc-feats">
+        <li>Marble &amp; travertine textures</li>
+        <li>Metallic &amp; rustic finishes</li>
+        <li>Graffiato &amp; stamped effects</li>
+        <li>Custom colour matching</li>
+      </ul>
+      <a href="#contact" class="svc-link">Get Quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= OFFER / PRICING ======= -->
+<section class="offer" id="offer">
+  <div class="offer-inner">
+    <span class="offer-badge reveal">LIMITED TIME OFFER</span>
+    <h2 class="reveal reveal-d1">Flat <span>30% OFF</span> On All Packages</h2>
+    <p class="reveal reveal-d2">Book this season and save 30% on labour. Free site visit, free colour consultation and a 2-year warranty included in every package.</p>
+
+    <div class="offer-count reveal reveal-d2" id="countdown">
+      <div class="count-box"><b id="cd-days">29</b><span>Days</span></div>
+      <div class="count-box"><b id="cd-hours">24</b><span>Hours</span></div>
+      <div class="count-box"><b id="cd-mins">59</b><span>Mins</span></div>
+      <div class="count-box"><b id="cd-secs">59</b><span>Secs</span></div>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg reveal">
+        <h5>Rock Wall Design</h5>
+        <div class="price">Rs 50 <small>/sq ft</small></div>
+        <div class="old-price">Rs 70 /sq ft</div>
+        <ul>
+          <li>Premium paint (1 brand)</li>
+          <li>2 coats + 1 primer</li>
+          <li>Surface crack repair</li>
+          <li>1 room free touch-up</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Claim 30% Off</a>
+      </div>
+      <div class="pkg pop reveal reveal-d1">
+        <span class="pkg-tag">Most Popular</span>
+        <h5>Nova Texture</h5>
+        <div class="price">Rs 140 <small>/sq ft</small></div>
+        <div class="old-price">Rs 200 /sq ft</div>
+        <ul>
+          <li>Designer texture finish</li>
+          <li>Marble / sandstone / rustic</li>
+          <li>Free sample wall demo</li>
+          <li>2-year warranty included</li>
+        </ul>
+        <a href="#contact" class="btn btn-gold">Claim 30% Off</a>
+      </div>
+      <div class="pkg reveal reveal-d2">
+        <h5>Travotine Textore</h5>
+        <div class="price">Rs 160 <small>/sq ft</small></div>
+        <div class="old-price">Rs 210 /sq ft</div>
+        <ul>
+          <li>Nova +  Travotine texture combo</li>
+          <li>2 designer feature walls</li>
+          <li>Free Rock Wall panel</li>
+          <li>Priority 7-day completion</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Claim 30% Off</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= GALLERY ======= -->
+<section class="gallery" id="gallery">
+  <div class="sec-head">
+    <span class="sec-kicker reveal">Portfolio</span>
+    <h2 class="sec-title reveal reveal-d1">Our <em>Recent Work</em></h2>
+    <p class="sec-sub reveal reveal-d2">Real projects, real textures — click any image to view in full screen.</p>
+  </div>
+
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="all">All Work</button>
+    <button class="filter-btn" data-filter="texture">Nova Texture</button>
+    <button class="filter-btn" data-filter="painting">Rock Wall</button>
+    <button class="filter-btn" data-filter="wallpaper">Travotine</button>
+  </div>
+
+  <div class="gal-grid" id="galGrid">
+    <div class="gal-item wide reveal" data-cat="texture"><img src="Grey2.jpg" alt="Modern textured elevation"><div class="gal-cap"><b>Modern Grey Elevation</b><span>Exterior Texture</span></div></div>
+    <div class="gal-item reveal" data-cat="texture"><img src="Tower2.jpg" alt="Sandstone texture tower"><div class="gal-cap"><b>Sandstone Tower Finish</b><span>Texture Work</span></div></div>
+    <div class="gal-item reveal reveal-d1" data-cat="painting"><img src="Grey1.jpg" alt="Grey facade painting"><div class="gal-cap"><b>Grey Line Facade</b><span>Painting</span></div></div>
+    <div class="gal-item reveal reveal-d2" data-cat="texture"><img src="Main gate.jpg" alt="Entrance gate texture"><div class="gal-cap"><b>Royal Entrance Wall</b><span>Texture Work</span></div></div>
+    <div class="gal-item reveal" data-cat="wallpaper"><img src="Wood.jpg" alt="Wood panel feature wall"><div class="gal-cap"><b>Wood Panel Feature</b><span>Wallpaper / Panels</span></div></div>
+    <div class="gal-item reveal reveal-d1" data-cat="texture"><img src="Stone.jpg" alt="Stone strip texture"><div class="gal-cap"><b>Stacked Stone Texture</b><span>Exterior Texture</span></div></div>
+    <div class="gal-item reveal reveal-d2" data-cat="painting"><img src="simple.jpg" alt="Sample texture panels"><div class="gal-cap"><b>Client Sample Marble texture</b><span>Colour Sampling</span></div></div>
+    <div class="gal-item wide reveal" data-cat="wallpaper"><img src="Lux.jpg" alt="Luxury finish swatches"><div class="gal-cap"><b>Luxury Finish Library</b><span>Material Selection</span></div></div>
+    <div class="gal-item reveal" data-cat="texture"><img src="Grey texture.jpg" alt="Grey facade detail"><div class="gal-cap"><b>Facade Detail Shot</b><span>Texture Work</span></div></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-arrow lb-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="Gallery image">
+  <button class="lb-arrow lb-next" id="lbNext">›</button>
+</div>
+
+<!-- ======= PROJECTS / LOCATIONS ======= -->
+<section class="projects" id="projects">
+  <div class="sec-head">
+    <span class="sec-kicker reveal">On-Site Projects</span>
+    <h2 class="sec-title reveal reveal-d1">Watch Our <em>Work Come Alive</em></h2>
+    <p class="sec-sub reveal reveal-d2">Full walkthroughs of completed and ongoing sites.</p>
+  </div>
+
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <video autoplay muted loop playsinline src="Villa.mp4"></video>
+      <div class="proj-info">
+        <b>Grey Elevation Residence</b>
+        <span class="proj-loc">📍 DHA Phase 5, Lahore</span>
+        <p>Full exterior texture + accent lighting walls — completed in 12 days.</p>
+      </div>
+    </div>
+    <div class="proj-card reveal reveal-d1">
+      <video autoplay muted loop playsinline src="Vid2.mp4"></video>
+      <div class="proj-info">
+        <b>Villa 63-A Full Finishing</b>
+        <span class="proj-loc">📍 Valencia Town, Lahore</span>
+        <p>Complete texture, paint &amp;  package with courtyard feature wall.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loc-strip reveal">
+    <p>Visit our workshop or book a free site visit — we serve all major cities.</p>
+    <div class="loc-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z"/></svg>
+      <!-- ★ REPLACE with the real workshop address -->
+      591 Block D Sher Shah Colony Raiwind Road, Lahore, Punjab, Pakistan
+    </div>
+  </div>
+</section>
+
+<!-- ======= PROCESS ======= -->
+<section id="process">
+  <div class="sec-head">
+    <span class="sec-kicker reveal">How It Works</span>
+    <h2 class="sec-title reveal reveal-d1">From Empty Wall to <em>Masterpiece</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="step reveal"><div class="dot">📞</div><b>Free Consultation</b><p>Call or WhatsApp us — we visit your site, understand your style and measure everything.</p></div>
+    <div class="step reveal reveal-d1"><div class="dot">🎨</div><b>Design &amp; Samples</b><p>We create a free sample wall so you can see the exact texture and colour in your own light.</p></div>
+    <div class="step reveal reveal-d2"><div class="dot">🛠️</div><b>Expert Execution</b><p>Our artisans apply every layer by hand with premium materials, keeping your space clean and dust-free.</p></div>
+    <div class="step reveal reveal-d3"><div class="dot">✅</div><b>Final Finish &amp; Care</b><p>Final inspection with you, a full clean-up, and a 2-year workmanship warranty in writing.</p></div>
+  </div>
+</section>
+
+<!-- ======= CONTACT ======= -->
+<section class="contact" id="contact">
+  <div class="sec-head">
+    <span class="sec-kicker reveal">Get In Touch</span>
+    <h2 class="sec-title reveal reveal-d1">Let's Make Your Walls <em>Unforgettable</em></h2>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <h3>Book Your <em style="color:var(--gold-2);font-style:normal">Free Site Visit</em> Today</h3>
+      <p>Fill the form or reach us directly — we reply within 30 minutes during working hours (9 AM – 9 PM).</p>
+
+      <!-- ★ REPLACE these with the owner's real contact details -->
+      <div class="c-line">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg></div>
+        <div><small>Call Us</small><a href="tel:+923198179793">+92 3198179793</a></div>
+      </div>
+      <div class="c-line">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63M12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41A11.83 11.83 0 0 0 12.05 0"/></svg></div>
+        <div><small>WhatsApp</small><a href="https://wa.me/923198179793" target="_blank">+923198179793</a></div>
+      </div>
+      <div class="c-line">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z"/></svg></div>
+        <div><small>Workshop</small><a href="https://maps.app.goo.gl/PsEjTcmF9MjEKG5e7?g_st=awb" target="_blank">House 591 Block D Shershah Colony, Lahore</a></div>
+      </div>
+
+      <div class="socials">
+        <a class="soc ig" href="https://www.instagram.com/ali401623?fqnt=aHRjcW1jemptcG41" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.72 1.47 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z"/></svg> Instagram</a>
+        <a class="soc fb" href=https://www.facebook.com/share/1KcZyoyJxW/" target="_blank"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></svg> Facebook</a>
+        <a class="soc tt" href="https://tiktok.com/@as.texture" target="_blank"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.9 2.9 0 1 1-2.01-2.77V9.39a6.34 6.34 0 1 0 5.46 6.28V8.75a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.18Z"/></svg> TikTok</a>
+      </div>
+    </div>
+
+    <form id="quoteForm" class="reveal reveal-d1" novalidate>
+      <div class="form-row">
+        <div class="field"><label>Your Name</label><input type="text" name="name" placeholder="e.g. Ahmed Khan" required></div>
+        <div class="field"><label>Phone / WhatsApp</label><input type="tel" name="phone" placeholder="0300 0000000" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Service Needed</label>
+          <select name="service" required>
+            <option value="">Select a service…</option>
+            <option>Travotine Texture</option>
+            <option>Nova Design</option>
+            <option>Texture Works</option>
+            <option>Full Home Package</option>
+          </select>
+        </div>
+        <div class="field"><label>City / Area</label><input type="text" name="city" placeholder="e.g. DHA Phase 5, Lahore"></div>
+      </div>
+      <div class="field"><label>Tell Us About Your Project</label><textarea name="message" placeholder="e.g. I need exterior texture for a 10 marla house…"></textarea></div>
+      <div class="form-msg" id="formMsg"></div>
+      <button type="submit" class="btn btn-gold" style="justify-content:center">Send Request — Get 30% Off Quote 🚀</button>
+      <small style="text-align:center;color:var(--muted)">Your request opens directly in WhatsApp for the fastest reply.</small>
+    </form>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand"><img src="Logo.jpg" alt="AS Texture logo"><b>AS <span>TEXTURE</span></b></div>
+      <p>Premium Nova Design, designer Travotine and luxury texture works. Textore is art — and every wall deserves a masterpiece.</p>
+    </div>
+    <div>
+      <h6>Quick Links</h6>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#offer">30% Off Packages</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h6>Contact</h6>
+      <a href="tel:+923198179793">📞 +92319 8179793</a>
+      <a href="https://wa.me/923198179793" target="_blank">💬 WhatsApp</a>
+      <a href="https://instagram.com/as.texture" target="_blank">📸 Instagram</a>
+      <a href="https://maps.app.goo.gl/PsEjTcmF9MjEKG5e7?g_st=awb" target="_blank">📍 House 591 Block D Shershah colony , Lahore</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 AS Texture is Art. All Rights Reserved.</div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* ---------- Preloader ---------- */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('preloader').classList.add('hide'),1600);
+});
+
+/* ---------- Custom Cursor ---------- */
+const dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.gal-item,.svc-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hovering'));
+});
+
+/* ---------- Header / Nav ---------- */
+const header=document.getElementById('header'),toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled',scrollY>60);
+  toTop.classList.toggle('show',scrollY>600);
+});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const ham=document.getElementById('hamburger'),nav=document.getElementById('nav');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');nav.classList.toggle('open');});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('open');nav.classList.remove('open');}));
+
+/* ---------- Reveal on Scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Counter Animation ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,end=+el.dataset.count;let cur=0;
+  const step=Math.max(1,Math.round(end/70));
+  const t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t);}el.textContent=cur+(end===98?'%':'+');},22);
+  cio.unobserve(el);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- 3D Tilt on Service Cards ---------- */
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`translateY(-14px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* ---------- Countdown ---------- */
+const deadline=Date.now()+1000*60*60*24*5+1000*60*60*7; /* 5 days 7 hours from first visit */
+setInterval(()=>{
+  let d=Math.max(0,deadline-Date.now());
+  const days=Math.floor(d/864e5);d-=days*864e5;
+  const h=Math.floor(d/36e5);d-=h*36e5;
+  const m=Math.floor(d/6e4);d-=m*6e4;
+  const s=Math.floor(d/1e3);
+  cdDays.textContent=String(days).padStart(2,'0');
+  cdHours.textContent=String(h).padStart(2,'0');
+  cdMins.textContent=String(m).padStart(2,'0');
+  cdSecs.textContent=String(s).padStart(2,'0');
+},1000);
+
+/* ---------- Gallery Filter ---------- */
+const filterBtns=document.querySelectorAll('.filter-btn'),galItems=document.querySelectorAll('.gal-item');
+filterBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  filterBtns.forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const f=btn.dataset.filter;
+  galItems.forEach(it=>it.classList.toggle('hidden',f!=='all'&&it.dataset.cat!==f));
+}));
+
+/* ---------- Lightbox ---------- */
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+const imgs=[...document.querySelectorAll('.gal-item img')];let lbIdx=0;
+function openLb(i){lbIdx=i;lbImg.src=imgs[i].src;lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+imgs.forEach((img,i)=>img.closest('.gal-item').addEventListener('click',()=>openLb(i)));
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',()=>openLb((lbIdx-1+imgs.length)%imgs.length));
+document.getElementById('lbNext').addEventListener('click',()=>openLb((lbIdx+1)%imgs.length));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')document.getElementById('lbPrev').click();
+  if(e.key==='ArrowRight')document.getElementById('lbNext').click();});
+
+/* ---------- Contact Form → WhatsApp ---------- */
+const OWNER_WA='923198179793'; /* ★ REPLACE with owner's WhatsApp number */
+document.getElementById('quoteForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,msg=document.getElementById('formMsg');
+  if(!f.name.value.trim()||!f.phone.value.trim()||!f.service.value){
+    msg.className='form-msg err';msg.textContent='⚠ Please fill in your name, phone and service.';
+    return;
+  }
+  const text=`Hello AS Texture! 🎨%0A%0A*New Quote Request*%0A👤 Name: ${encodeURIComponent(f.name.value)}%0A📱 Phone: ${encodeURIComponent(f.phone.value)}%0A🛠 Service: ${encodeURIComponent(f.service.value)}%0A📍 Area: ${encodeURIComponent(f.city.value||'—')}%0A📝 Details: ${encodeURIComponent(f.message.value||'—')}%0A%0A(Claiming the 30% OFF offer)`;
+  msg.className='form-msg ok';msg.textContent='✅ Opening WhatsApp… your request is ready to send!';
+  setTimeout(()=>window.open(`https://wa.me/${OWNER_WA}?text=${text}`,'_blank'),800);
+  f.reset();
+});
+
+/* ---------- Parallax on hero video ---------- */
+window.addEventListener('scroll',()=>{
+  const v=document.querySelector('.hero video');
+  if(scrollY<innerHeight)v.style.transform=`translateY(${scrollY*.25}px) scale(1.05)`;
+});
+</script>
+</body>
+</html>
