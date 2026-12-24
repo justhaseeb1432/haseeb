@@ -1,7 +1,35 @@
 
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Homepage -->
   <url>
     <loc>https://astexture.shop/</loc>
   </url>
+
+  <!-- About page -->
+  <url>
+    <loc>https://astexture.shop/about</loc>
+  </url>
+
+  <!-- Contact page -->
+  <url>
+    <loc>https://astexture.shop/contact</loc>
+  </url>
+
+  <!-- Shop page -->
+  <url>
+    <loc>https://astexture.shop/shop</loc>
+  </url>
+
+  <!-- Products page -->
+  <url>
+    <loc>https://astexture.shop/products</loc>
+  </url>
+
+  <!-- Blog page -->
+  <url>
+    <loc>https://astexture.shop/blog</loc>
+  </url>
+
 </urlset>
